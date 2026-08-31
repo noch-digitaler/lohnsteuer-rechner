@@ -1,0 +1,32 @@
+{
+    "name": "noch-digitaler/lohnsteuer-rechner",
+    "description": "Deutsche Lohnsteuer- und Sozialversicherungs-Berechnung (§32a EStG) fuer Laravel - Tarifformel, Solidaritaetszuschlag, Steuerklasse-III-Splitting.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "lohnsteuer", "gehaltsabrechnung", "payroll", "germany", "steuerrecht"],
+    "authors": [
+        {
+            "name": "Julius Noch",
+            "homepage": "https://noch-digitaler.de"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/database": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "NochDigitaler\\LohnsteuerRechner\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "NochDigitaler\\LohnsteuerRechner\\LohnsteuerRechnerServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

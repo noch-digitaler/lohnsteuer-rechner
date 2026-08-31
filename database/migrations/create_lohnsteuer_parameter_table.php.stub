@@ -1,0 +1,56 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create("lohnsteuer_parameter", function (Blueprint $table) {
+            $table->id();
+            $table->unsignedSmallInteger("gueltig_ab_jahr");
+
+            $table->decimal("grundfreibetrag", 10, 2);
+            $table->json("lohnsteuer_tarif_formel_parameter");
+
+            $table->decimal("kv_beitragssatz_arbeitgeber", 5, 2);
+            $table->decimal("kv_beitragssatz_arbeitnehmer", 5, 2);
+            $table->decimal("pv_beitragssatz_arbeitgeber", 5, 2);
+            $table->decimal("pv_beitragssatz_arbeitnehmer", 5, 2);
+            $table->decimal("pv_kinderlos_zuschlag_prozent", 5, 2);
+            $table->decimal("rv_beitragssatz_arbeitgeber", 5, 2);
+            $table->decimal("rv_beitragssatz_arbeitnehmer", 5, 2);
+            $table->decimal("av_beitragssatz_arbeitgeber", 5, 2);
+            $table->decimal("av_beitragssatz_arbeitnehmer", 5, 2);
+
+            $table->decimal("bbg_kv_pv_monat", 10, 2);
+            $table->decimal("bbg_rv_av_monat", 10, 2);
+
+            $table->decimal("minijob_grenze", 10, 2);
+            $table->decimal("midijob_obergrenze", 10, 2);
+            $table->decimal("midijob_faktor_f", 6, 4);
+            $table->decimal("minijob_pauschalsteuer_satz", 5, 2);
+
+            $table->decimal("soli_freigrenze_monat", 10, 2);
+            $table->decimal("soli_freigrenze_monat_klasse_3", 10, 2)->nullable();
+            $table->decimal("soli_satz", 5, 2);
+
+            $table->decimal("kirchensteuersatz_acht_prozent", 5, 2);
+            $table->decimal("kirchensteuersatz_neun_prozent", 5, 2);
+
+            $table->text("quelle_notiz")->nullable();
+            $table->boolean("ist_bestaetigt")->default(false);
+
+            $table->timestamps();
+
+            $table->unique("gueltig_ab_jahr");
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists("lohnsteuer_parameter");
+    }
+};
